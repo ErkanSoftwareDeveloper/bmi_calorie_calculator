@@ -1,4 +1,4 @@
- BMI & Calorie Calculator
+BMI & Calorie Calculator
 
 A modern, interactive **BMI and Daily Calorie Calculator** built with **pure HTML, CSS and JavaScript**.
 Includes a real-time **3D body character**, WHO-standard BMI classification, calorie goal modes, ideal weight range, and full macro breakdown.
@@ -37,6 +37,15 @@ Includes a real-time **3D body character**, WHO-standard BMI classification, cal
 * **Daily Calories** — `BMR × Activity Factor`
 * **Ideal Weight** — WHO healthy BMI range (18.5–24.9)
 * **Macros** — Protein / Fats as % of total calories, Carbs from remainder
+
+---
+
+## Live Demo
+
+You can use the calculator directly in your browser without downloading anything.
+
+**Open the Website:**  
+https://erkansoftwaredeveloper.github.io/bmi_calorie_calculator/
 
 ---
 
@@ -86,6 +95,13 @@ bmi-calculator/
 
 ---
 
-## Health Notice
+## License
+
+This project is intended for **educational and personal use only**.
+Not for commercial use.
+
+---
+
+## Health Disclaimer
 
 This calculator uses general formulas and is not medical advice.
