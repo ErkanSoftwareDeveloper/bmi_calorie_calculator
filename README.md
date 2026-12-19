@@ -40,15 +40,6 @@ Includes a real-time **3D body character**, WHO-standard BMI classification, cal
 
 ---
 
-## Live Demo
-
-You can use the calculator directly in your browser without downloading anything.
-
-**Open the Website:**  
-https://erkansoftwaredeveloper.github.io/bmi_calorie_calculator/
-
----
-
 ## Use Without Cloning
 
 No installation required.
@@ -73,7 +64,7 @@ git clone https://github.com/ErkanSoftwareDeveloper/bmi_calorie_calculator.git
 
 ```
 bmi-calculator/
-├─ bmi-calculator.html   # Complete app — single file
+├─ index.html            # Complete app — single file
 └─ README.md             # Project documentation
 ```
 
@@ -95,7 +86,6 @@ bmi-calculator/
 
 ---
 
-## License
+## Health Notice
 
-This project is intended for **educational and personal use only**.
-Not for commercial use. Health data is based on general formulas and is not medical advice.
+This calculator uses general formulas and is not medical advice.
