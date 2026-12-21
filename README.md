@@ -1,101 +1,26 @@
- BMI & Calorie Calculator
+# BMI & Calorie Calculator
 
-A modern, interactive **BMI and Daily Calorie Calculator** built with **pure HTML, CSS and JavaScript**.
-Includes a real-time **3D body character**, WHO-standard BMI classification, calorie goal modes, ideal weight range, and full macro breakdown.
+[Open the calculator](https://erkansoftwaredeveloper.github.io/bmi_calorie_calculator/)
 
----
+Enter your height, weight, age, sex and activity level, then select **Calculate Everything**. The page shows BMI, estimated energy needs and a macronutrient breakdown for the selected goal. Drag the 3D figure to rotate it.
 
-## Features
+## Run locally
 
-* Real-time BMI calculation (WHO standards)
-* 3D body character that morphs based on BMI and height
-* Drag to rotate the 3D character
-* Ideal weight range with visual comparison bar
-* Calorie goal modes: Lose Weight / Maintain / Gain Muscle
-* Macro breakdown — Protein, Carbs, Fats
-* Animated calorie arc gauge
-* Weekly weight change estimate
-* Male / Female body types
-* Fully responsive design
-* No install needed — just open the HTML file
+Open [index.html](index.html) in a browser. The form, calculations and rendering code live in that file. No build step is required. The page loads Three.js r128 and fonts from external services.
 
----
+## Implementation
 
-## Technologies Used
+- `calcBMI` converts height from centimetres to metres before calculating BMI.
+- `calcBMR` uses the Mifflin–St Jeor equation. The activity factor scales that estimate to daily energy expenditure.
+- `calcMacros` splits a calorie target across protein, fat and carbohydrates.
 
-* **HTML5**
-* **CSS3** — animations, grid, custom properties
-* **Vanilla JavaScript** — all calculations, DOM updates
-* **Three.js r128** — 3D character rendering
+The figure is illustrative. The estimates are for educational use and do not provide medical advice.
 
----
+## Demo
 
-## Calculations
-
-* **BMI** — `weight (kg) / height (m)²`
-* **BMR** — Mifflin-St Jeor Formula (male & female)
-* **Daily Calories** — `BMR × Activity Factor`
-* **Ideal Weight** — WHO healthy BMI range (18.5–24.9)
-* **Macros** — Protein / Fats as % of total calories, Carbs from remainder
-
----
-
-## Live Demo
-
-You can use the calculator directly in your browser without downloading anything.
-
-**Open the Website:**  
-https://erkansoftwaredeveloper.github.io/bmi_calorie_calculator/
-
----
-
-## Use Without Cloning
-
-No installation required.
-
-1. Open the website  
-2. Enter your **height, weight, age, gender and activity level**  
-3. Click **Calculate Everything**
-
----
-
-## Clone the Repository (Optional)
-
-If you want to run the project locally or modify the code:
-
-```bash
-git clone https://github.com/ErkanSoftwareDeveloper/bmi_calorie_calculator.git
-```
-
----
-
-## Project Structure
-
-```
-bmi-calculator/
-├─ bmi-calculator.html   # Complete app — single file
-└─ README.md             # Project documentation
-```
-
----
-
-##  Video
-
-![2026-03-0514-08-55-ezgif com-optimize](https://github.com/user-attachments/assets/ff11b1ac-f1b0-4033-ac77-c721ba186485)
-
----
-
-## Possible Improvements
-
-* Save results to localStorage
-* Download result as PDF
-* Dark / Light mode toggle
-* BMI history chart
-* Meal plan suggestions based on goal
-
----
+![Calculator inputs, results and interactive 3D figure](https://github.com/user-attachments/assets/ff11b1ac-f1b0-4033-ac77-c721ba186485)
 
 ## License
 
 This project is intended for **educational and personal use only**.
-Not for commercial use. Health data is based on general formulas and is not medical advice.
+Not for commercial use.
