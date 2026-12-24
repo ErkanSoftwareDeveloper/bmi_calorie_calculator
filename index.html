@@ -4,7 +4,6 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>BMI & Calorie Calculator</title>
-<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet"/>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -73,9 +72,14 @@ body{font-family:'Cabinet Grotesk',sans-serif;background:var(--bg);color:var(--t
 .bmi-num{font-family:'Clash Display',sans-serif;font-size:54px;font-weight:700;line-height:1;transition:color .4s}
 .bmi-sm{margin-bottom:10px;font-size:13px;color:var(--muted)}
 .bmi-badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;margin-bottom:18px}
-.bar-track{height:8px;border-radius:4px;position:relative;margin-bottom:6px;background:linear-gradient(90deg,#60a5fa 0% 20%,#4ade80 20% 55%,#fb923c 55% 75%,#f87171 75% 100%)}
+.bar-track{height:8px;border-radius:4px;position:relative;margin-bottom:6px;background:linear-gradient(90deg,#60a5fa 0% 28.333%,#4ade80 28.333% 50%,#fb923c 50% 66.667%,#f87171 66.667% 100%)}
 .bar-pin{position:absolute;top:50%;transform:translate(-50%,-50%);width:14px;height:14px;border-radius:50%;border:2px solid var(--bg);box-shadow:0 0 10px rgba(0,0,0,.5);transition:left .6s cubic-bezier(.34,1.56,.64,1)}
-.bar-lbs{display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}
+.bar-lbs{position:relative;font-size:10px;color:var(--muted)}
+.bar-lbs span:not(:first-child){position:absolute;transform:translateX(-50%)}
+.bar-lbs span:nth-child(2){left:28.333%}
+.bar-lbs span:nth-child(3){left:50%}
+.bar-lbs span:nth-child(4){left:66.667%}
+.bar-lbs span:last-child{right:0;transform:none}
 .iw-bar-track{height:10px;border-radius:5px;background:rgba(255,255,255,.06);position:relative;margin:12px 0 6px}
 .iw-range{position:absolute;top:0;height:100%;border-radius:5px;background:rgba(74,222,128,.2);border:1px solid rgba(74,222,128,.4);transition:all .5s}
 .iw-cur{position:absolute;top:50%;transform:translate(-50%,-50%);width:3px;height:18px;border-radius:2px;transition:left .5s}
@@ -210,11 +214,11 @@ footer{position:relative;z-index:1;margin-top:60px;border-top:1px solid rgba(255
     <div class="col-r">
       <div class="char-card">
         <div class="cat-strip">
-          <div class="cat-pill" id="cat-pill" style="background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.35);color:#4ade80">Normal Weight</div>
+          <div class="cat-pill" id="cat-pill" style="background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.35);color:#4ade80">—</div>
           <span style="font-size:10px;color:var(--muted);letter-spacing:1px">DRAG TO ROTATE</span>
         </div>
         <div id="cvs-wrap"></div>
-        <div class="char-hint">BMI · <span id="live-bmi">22.0</span></div>
+        <div class="char-hint">BMI · <span id="live-bmi">—</span></div>
       </div>
 
       <div class="card hidden" id="card-bmi">
@@ -226,6 +230,7 @@ footer{position:relative;z-index:1;margin-top:60px;border-top:1px solid rgba(255
         <div class="bmi-badge" id="res-bmi-badge">—</div>
         <div class="bar-track"><div class="bar-pin" id="bar-pin" style="left:50%"></div></div>
         <div class="bar-lbs"><span>10</span><span>18.5</span><span>25</span><span>30</span><span>40</span></div>
+        <p class="bmi-sm hidden" id="age-note" style="margin:12px 0 0">These categories are for adults. Under 20, BMI is assessed against age and sex percentiles.</p>
       </div>
 
       <div class="card hidden" id="card-cal">
@@ -312,7 +317,7 @@ footer{position:relative;z-index:1;margin-top:60px;border-top:1px solid rgba(255
   </div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="vendor/three.min.js"></script>
 <script>
 /* ══════════════════════════════════════════════════════════
    ALL CODE LIVES HERE — event listeners wired in window.load
@@ -371,16 +376,30 @@ function setGoal(g) {
   if (lastResult) renderGoal(); /* only re-render goal section, no full recalc needed */
 }
 
-/* ── Live BMI update (height/weight inputs) ── */
-function liveBMIUpdate() {
+function clearResults() {
+  lastResult = null;
+  ['card-bmi','card-cal','card-ideal'].forEach(function(id) {
+    document.getElementById(id).classList.add('hidden');
+  });
+}
+
+function currentMetrics() {
   var h = parseFloat(document.getElementById('inp-h').value);
   var w = parseFloat(document.getElementById('inp-w').value);
-  if (h>100 && h<250 && w>20 && w<300) {
-    var bmi = calcBMI(w, h);
-    document.getElementById('live-bmi').textContent = (Math.round(bmi*10)/10).toFixed(1);
-    updatePill(getCat(bmi));
-    buildChar(bmi, h);
+  if (!(h>=100 && h<=250 && w>=20 && w<=300)) return null;
+  return { h:h, w:w, bmi:Math.round(calcBMI(w,h)*10)/10 };
+}
+
+function liveBMIUpdate() {
+  clearResults();
+  var metrics = currentMetrics();
+  document.getElementById('live-bmi').textContent = metrics ? metrics.bmi.toFixed(1) : '—';
+  if (!metrics) {
+    document.getElementById('cat-pill').textContent = '—';
+    return;
   }
+  updatePill(getCat(metrics.bmi));
+  buildChar(metrics.bmi, metrics.h);
 }
 
 function updatePill(cat) {
@@ -394,17 +413,17 @@ function updatePill(cat) {
 
 /* ── Main calculate ── */
 function calculate() {
-  var h   = parseFloat(document.getElementById('inp-h').value);
-  var w   = parseFloat(document.getElementById('inp-w').value);
+  var metrics = currentMetrics();
   var a   = parseFloat(document.getElementById('inp-a').value);
   var act = parseFloat(document.getElementById('inp-act').value);
 
-  if (!h||!w||!a || h<100||h>250 || w<20||w>300 || a<5||a>120) {
+  if (!metrics || !(a>=5 && a<=120) || !Number.isFinite(act) || act<=0) {
+    clearResults();
     alert('Please fill in all fields with valid values.');
     return;
   }
 
-  var bmi      = Math.round(calcBMI(w,h)*10)/10;
+  var h = metrics.h, w = metrics.w, bmi = metrics.bmi;
   var baseKcal = Math.round(calcBMR(w,h,a,gender) * act);
   var cat      = getCat(bmi);
 
@@ -428,6 +447,8 @@ function calculate() {
   bEl.className   = 'bmi-badge ' + m.badgeCls;
   document.getElementById('bar-pin').style.left       = bmiBarPct(bmi) + '%';
   document.getElementById('bar-pin').style.background = m.pinBg;
+
+  document.getElementById('age-note').classList.toggle('hidden', a >= 20);
 
   renderIdealWeight(h, w, cat);
   renderGoal();
@@ -489,7 +510,7 @@ function renderGoal() {
 /* ── Ideal weight section ── */
 function renderIdealWeight(h, w, cat) {
   var iw     = idealWeight(h);
-  var barMin = Math.max(iw.mn-14, 30), barMax = iw.mx+14, span = barMax-barMin;
+  var barMin = Math.max(iw.mn-14, 0), barMax = iw.mx+14, span = barMax-barMin;
   var minPct = ((iw.mn-barMin)/span)*100;
   var maxPct = ((iw.mx-barMin)/span)*100;
   var curPct = Math.min(Math.max(((w-barMin)/span)*100, 0), 100);
@@ -631,6 +652,8 @@ window.addEventListener('load', function() {
   document.getElementById('inp-h').addEventListener('input', liveBMIUpdate);
   document.getElementById('inp-w').addEventListener('input', liveBMIUpdate);
 
+  document.getElementById('inp-a').addEventListener('input', clearResults);
+
   /* Activity level → full recalculate (baseKcal changes so all macros update) */
   document.getElementById('inp-act').addEventListener('change', function() {
     if (lastResult) calculate();
@@ -641,7 +664,7 @@ window.addEventListener('load', function() {
     initThree();
   } else {
     var s = document.createElement('script');
-    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+    s.src = 'vendor/three.min.js';
     s.onload = initThree;
     document.head.appendChild(s);
   }
