@@ -231,6 +231,7 @@ footer{position:relative;z-index:1;margin-top:60px;border-top:1px solid rgba(255
         <div class="bmi-badge" id="res-bmi-badge">—</div>
         <div class="bar-track"><div class="bar-pin" id="bar-pin" style="left:50%"></div></div>
         <div class="bar-lbs"><span>10</span><span>18.5</span><span>25</span><span>30</span><span>40</span></div>
+        <p class="bmi-sm hidden" id="age-note" style="margin:12px 0 0">These categories are for adults. Under 20, BMI is assessed against age and sex percentiles.</p>
       </div>
 
       <div class="card hidden" id="card-cal">
@@ -447,6 +448,8 @@ function calculate() {
   bEl.className   = 'bmi-badge ' + m.badgeCls;
   document.getElementById('bar-pin').style.left       = bmiBarPct(bmi) + '%';
   document.getElementById('bar-pin').style.background = m.pinBg;
+
+  document.getElementById('age-note').classList.toggle('hidden', a >= 20);
 
   renderIdealWeight(h, w, cat);
   renderGoal();
